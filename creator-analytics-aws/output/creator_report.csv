@@ -1,0 +1,4 @@
+[ec2-user@ip-172-31-41-120 creator-analytics]$ cat output/creator_report.csv
+creator,total_projects,total_earnings
+Aman,2,270000
+Varun,2,380000

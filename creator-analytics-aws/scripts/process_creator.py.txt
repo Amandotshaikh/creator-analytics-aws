@@ -1,0 +1,20 @@
+ec2-user@ip-172-31-41-120 creator-analytics]$ cat scripts/process_creator.py
+import pandas as pd
+
+# Load raw data
+df = pd.read_csv("data/raw_creator_data.csv")
+
+# Convert data types
+df["year"] = df["year"].astype(int)
+df["amount"] = df["amount"].astype(int)
+
+# Creator-wise analytics
+summary = df.groupby("creator").agg(
+    total_projects=("brand", "count"),
+    total_earnings=("amount", "sum")
+).reset_index()
+
+# Save output
+summary.to_csv("output/creator_report.csv", index=False)
+
+print("Creator analytics report generated successfully")
